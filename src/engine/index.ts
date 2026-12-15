@@ -1,0 +1,11 @@
+// ClearEq engine: rule-based, no AI at runtime. One AST → MathML, speech, navigation, evaluation, step checks.
+export * from './types'
+export { parse, tokenize } from './parser'
+export { toMathML } from './mathml'
+export { speak, overview, breadcrumb, describe } from './speech'
+export { flatReading } from './flat'
+export { move } from './navigator'
+export { evaluate } from './evaluate'
+export { checkStep, compareExpressions, solveLinear, addFractionParens, minusMistakeVariants, fmt } from './checker'
+export { toLinear, toOracle } from './print'
+export { getNode, parentId, collectVars, size } from './tree'
