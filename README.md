@@ -6,10 +6,12 @@
 For blind and low-vision students — with your own screen reader or ClearEq's voice, in English or Bahasa Indonesia.
 
 [![Live demo](https://img.shields.io/badge/live%20demo-cleareq.vercel.app-1e40af)](https://cleareq.vercel.app)
+[![Demo video](https://img.shields.io/badge/demo%20video-2%3A40%2C%20captioned-15171c?logo=youtube&logoColor=white)](https://youtu.be/pr1cRGwU7oA)
 ![WCAG 2.2 A/AA automated checks](https://img.shields.io/badge/axe--core%20WCAG%202.2%20A%2FAA-0%20violations-0f5c2e)
 ![No AI at runtime](https://img.shields.io/badge/runtime-rule--based%2C%20no%20AI-454a53)
+[![License: MIT](https://img.shields.io/badge/license-MIT-1e40af)](LICENSE)
 
-[**Try it live**](https://cleareq.vercel.app) · [How to verify](#verify-in-two-minutes) · [Evidence](#evidence-what-is-tested-and-what-is-not) · [Limits](#limits)
+[**Try it live**](https://cleareq.vercel.app) · [**Watch the demo**](https://youtu.be/pr1cRGwU7oA) · [Screenshots](#screenshots) · [Verify in two minutes](#verify-in-two-minutes) · [Evidence](#evidence-what-is-tested-and-what-is-not) · [Limits](#limits)
 
 <img src=".github/readme/landing.jpg" alt="ClearEq landing page: a flat reading of an equation on the left, and three look-alike equations to choose from on the right." width="860">
 
@@ -27,24 +29,79 @@ NVDA with MathCAT reads math very well — but only when the math is MathML, and
 
 | | What the student hears |
 |---|---|
-| **Before** (structure lost) | "x 2 plus 3 x x minus 1 equals 2" — the same words for three different equations.<br>*Shown in the app as a labelled simulation until our real NVDA recording of a Word-made PDF replaces it.* |
-| **After** (ClearEq) | "start fraction, x squared plus 3 x, over, x minus 1, end fraction, equals 2" — and she can move into the numerator, the denominator or one term with the arrow keys or on-screen buttons. |
-| **Writing** | She types `2x - 1/3 = x + 2` and hears "2 x minus, start fraction, 1, over, 3, end fraction, equals x plus 2", then *"Not equivalent. The previous line is true for x = −7, but this line is true for x = 2.3333 … Without parentheses, only the term right next to the slash is in the fraction."* |
+| **Before** — structure lost | "x 2 plus 3 x x minus 1 equals 2" — the same words for three different equations.<br><sub>Shown in the app as a labelled simulation until our real NVDA recording of a Word-made PDF replaces it.</sub> |
+| **After** — ClearEq | "start fraction, x squared plus 3 x, over, x minus 1, end fraction, equals 2" — and she can move into the numerator, the denominator or one term with the arrow keys or on-screen buttons. |
+| **Writing** | She types `2x - 1/3 = x + 2` and hears "2 x minus, start fraction, 1, over, 3, end fraction, equals x plus 2", then: *"Not equivalent. The previous line is true for x = −7, but this line is true for x = 2.3333 … Without parentheses, only the term right next to the slash is in the fraction."* |
+
+## Demo video
+
+<a href="https://youtu.be/pr1cRGwU7oA"><img src=".github/readme/video.jpg" alt="Watch the ClearEq demo video on YouTube (2 minutes 40 seconds, English captions)" width="560"></a>
+
+**[▶ Watch on YouTube](https://youtu.be/pr1cRGwU7oA)** · 2:40 · English captions. The barrier · before and after · exploring with the arrow keys · solving with read-back, checks and hints · Bahasa Indonesia · an offline worksheet on a phone with the network off · what we tested and what is still pending.
 
 ## What it does
 
 | | |
 |---|---|
 | **Before / After** | A ten-second quiz: listen to a flat reading, guess among look-alikes, then compare with ClearEq's reading. |
-| **Practice** | A structure explorer (MathML with a moving highlight, transcript, keyboard tree and on-screen buttons) and a workpad that reads back every line, checks it against the previous one, and saves the work as text. |
-| **Two output modes** | *I use a screen reader*: ClearEq stays silent and announces through one live region. *Speak for me*: the device voice reads aloud, `Esc` stops it. |
-| **Hints** | Stuck? *Hint* names one strategy for the line you are on — clear the fraction, open the brackets, collect the x terms, move the number, divide — never the answer. |
-| **Offline worksheets** | A teacher picks tasks or types their own; ClearEq builds one HTML file (≈ 46 KB) with the same reader, checker and hints, which runs with no internet. |
-| **Comfort** | English or Bahasa Indonesia speech (Indonesian terms follow MathCAT), verbose or brief, light or dark theme (text contrast ≥ 7:1), text size up to 150 %. |
+| **Explore** | MathML with a moving highlight, a spoken transcript, a keyboard structure tree and on-screen buttons: `↓` in · `↑` out · `→` next · `←` previous. |
+| **Workpad** | Reads back every line as typed, checks it against the line before, explains a wrong step, and saves the work as text. |
+| **Hints** | *Hint* names one strategy for the line you are on — clear the fraction, open the brackets, collect the x terms, move the number, divide — never the answer. |
+| **Two output modes** | *I use a screen reader*: ClearEq stays silent and announces through one live region. *Speak for me*: the device voice reads aloud; `Esc` stops it. |
+| **Offline worksheets** | A teacher picks tasks or types their own; ClearEq builds one HTML file (≈ 46 KB) with the same reader, checker and hints. It runs with no internet and no account. |
+| **Comfort** | English or Bahasa Indonesia (Indonesian math terms follow MathCAT), verbose or brief speech, light or dark theme (text contrast ≥ 7:1), text up to 150 %. |
+
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src=".github/readme/reveal.jpg" alt="After a guess: the three look-alike equations, and ClearEq's reading 'start fraction, x squared plus 3 x, over, x minus 1, end fraction, equals 2'." width="360"><br>
+      <b>Listen, guess, compare.</b> Read flat, all three choices sound the same; ClearEq says where every part starts and ends.
+    </td>
+    <td width="50%" valign="top">
+      <img src=".github/readme/explore.jpg" alt="Explorer: the numerator 2x − 1 is highlighted, the transcript reads 'left side › numerator: 2 x minus 1', with the structure outline below." width="360"><br>
+      <b>Explore with the arrow keys.</b> The highlight, the transcript and the outline follow every move.
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <img src=".github/readme/check.jpg" alt="Workpad: the step '2x - 1/3 = x + 2' is read back as '2 x minus, start fraction, 1, over, 3, end fraction', and marked Not equivalent with an explanation." width="360"><br>
+      <b>Every line is read back and checked.</b> A missing bracket is heard, caught and explained.
+    </td>
+    <td valign="top">
+      <img src=".github/readme/hint.jpg" alt="Workpad: line 1 '2x − 1 = 3x + 6' marked Equivalent, and a hint: 'Get every x on one side: subtract 3x from both sides.'" width="360"><br>
+      <b>A hint, never the answer.</b> One strategy for the line you are on.
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <img src=".github/readme/bahasa.jpg" alt="The Practice page in Bahasa Indonesia; the transcript reads 'ruas kiri › pembilang: 2 x kurang 1'." width="360"><br>
+      <b>Bahasa Indonesia.</b> Interface, speech and feedback, with the math terms NVDA's MathCAT uses.
+    </td>
+    <td valign="top">
+      <img src=".github/readme/dark.jpg" alt="The Practice page in the dark theme with larger text." width="360"><br>
+      <b>Dark theme, larger text.</b> Text contrast of at least 7:1 in both themes.
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <img src=".github/readme/offline.jpg" alt="Offline worksheet builder: six practice tasks, a box for the teacher's own equations, and the measured file size 45.8 KB." width="360"><br>
+      <b>Build an offline worksheet.</b> Pick tasks or type your own; the file size is measured, not estimated.
+    </td>
+    <td valign="top">
+      <img src=".github/readme/evidence.jpg" alt="Evidence page: 224 unit tests passing, 0 type errors, 0 runtime AI calls, 45.8 KB offline file, and the list of automated checks." width="360"><br>
+      <b>Evidence in the app.</b> What is tested, how to check it, and what is still pending.
+    </td>
+  </tr>
+</table>
 
 <p align="center">
-  <img src=".github/readme/practice.jpg" alt="Practice view: the numerator of (2x − 1)/3 is highlighted and read as '2 x minus 1'; the workpad shows a step typed without parentheses and how it actually reads." width="640">
-  <img src=".github/readme/mobile.jpg" alt="The same explorer on a 390-pixel phone screen." width="190">
+  <img src=".github/readme/mobile.jpg" alt="The explorer on a 390-pixel phone screen." width="230">
+  &nbsp;&nbsp;
+  <img src=".github/readme/offline-phone.jpg" alt="The downloaded worksheet on a phone with the network switched off: line 1 '2x − 1 = 3x + 6' marked Equivalent, 'Same solution as the previous line. Keep going.'" width="230">
+  <br>
+  <sub>On a phone: the explorer, and the downloaded worksheet opened with the network switched off.</sub>
 </p>
 
 ## Verify in two minutes
@@ -62,8 +119,8 @@ No account, no personal data, nothing to install.
 
 | Check | Status |
 |---|---|
-| 224 unit tests — look-alike equations never sound the same (13 sets, both languages, both verbosities) while they *do* collide when read flat; every quiz item is fair; next-step hints never give the answer; evaluator matched against mathjs; 2,000 random inputs never crash the parser | ✅ automated (`npm run verify`) |
-| 22 Playwright checks — axe-core WCAG 2.2 A/AA on every view (light, dark, 375 px, Indonesian + screen-reader mode), keyboard-only flagship loop, hints, no synthetic voice in screen-reader mode, offline file with zero network requests | ✅ automated (`npm run verify`); also run against the live site |
+| **224 unit tests** — look-alike equations never sound the same (13 sets, both languages, both verbosities) while they *do* collide when read flat; every quiz item is fair; next-step hints never give the answer; evaluator matched against mathjs; 2,000 random inputs never crash the parser | ✅ automated (`npm run verify`) |
+| **22 Playwright checks** — axe-core WCAG 2.2 A/AA on every view (light, dark, 375 px, Indonesian + screen-reader mode), keyboard-only flagship loop, hints, no synthetic voice in screen-reader mode, offline file with zero network requests | ✅ automated (`npm run verify`); also run against the live site |
 | NVDA (Windows) and TalkBack (Android) on real devices, feature by feature | ⏳ pending — [`evidence/at-matrix.md`](evidence/at-matrix.md) |
 | Real "before" transcript of a Word-made PDF | ⏳ pending — [`evidence/before/`](evidence/before/) |
 | Sessions with blind and low-vision students and a special-education math teacher | ⏳ recruiting — [`evidence/outreach.md`](evidence/outreach.md) |
@@ -98,14 +155,16 @@ npm run verify                    # offline build, type-check, unit tests, build
 ```
 
 Run the same end-to-end suite against the live site: `BASE_URL=https://cleareq.vercel.app npx playwright test`.
+Regenerate the screenshots above: `npm run build && node scripts/readme-shots.mjs`.
 
 ```
-src/engine/    parser, MathML, speech, navigation, evaluator, step checker (+ unit tests)
-src/offline/   self-contained worksheet runtime and file builder
-src/views/     Before/After, Practice, Offline, Evidence
-src/components Explorer, Workpad, MathView
-e2e/           Playwright journeys and axe-core scans
-evidence/      templates for real-device and human testing
+src/engine/      parser, MathML, speech, navigation, evaluator, step checker, hints (+ unit tests)
+src/offline/     self-contained worksheet runtime and file builder
+src/views/       Before/After, Practice, Offline, Evidence
+src/components/  Explorer, Workpad, MathView
+e2e/             Playwright journeys and axe-core scans
+evidence/        templates for real-device and human testing
+scripts/         README screenshots
 ```
 
 ## Limits
@@ -125,4 +184,13 @@ evidence/      templates for real-device and human testing
 
 ## Credits
 
-Built for **AccessED Hacks 2026** (December 2026). All practice content is synthetic; no learner data is collected. Libraries: React, Vite, TypeScript, Vitest, Playwright, axe-core; mathjs in tests only; Atkinson Hyperlegible Next font (Braille Institute, OFL). AI assistance (Claude) was used for research, code and tests; results are reviewed and verified by the author.
+Built for **AccessED Hacks 2026** (December 2026). All practice content is synthetic; no learner data is collected.
+
+- **Libraries:** React, Vite, TypeScript, Vitest, Playwright, axe-core; mathjs in tests only.
+- **Font:** Atkinson Hyperlegible Next (Braille Institute, OFL).
+- **AI assistance:** Claude and Antigravity were used for research, code and tests; results are reviewed and verified by the author.
+- **Demo video:** AI narration voice (Kokoro TTS, generated locally) and generated music. Its opening "before" reading is a labelled simulation; every screen in it is the live app.
+
+## License
+
+[MIT](LICENSE) © 2026 Bagus Ardin Prayoga.
