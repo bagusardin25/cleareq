@@ -72,7 +72,7 @@ export function BeforeAfter({ onExplore }: Props) {
   return (
     <>
       <h1 id="view-title" tabIndex={-1}>
-        {en ? 'Which equation did you just hear?' : 'Persamaan mana yang baru kamu dengar?'}
+        {en ? 'Listen, then guess: which equation is it?' : 'Dengarkan, lalu tebak: persamaan yang mana?'}
       </h1>
       <p className="lede">
         {en

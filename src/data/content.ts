@@ -64,9 +64,9 @@ export interface QuizItem {
 export const QUIZ: QuizItem[] = [
   { id: 'q1', correct: '(x^2+3x)/(x-1) = 2', distractors: ['x^2+3x/x-1 = 2', 'x^2+(3x)/(x-1) = 2'] },
   { id: 'q2', correct: 'x^(n+1) + 1', distractors: ['x^n + 1 + 1', 'x^(n+1+1)'] },
-  { id: 'q3', correct: '(2x-1)/3 = x+2', distractors: ['2x - 1/3 = x+2', '2x - 13 = x+2'] },
+  { id: 'q3', correct: '(2x-1)/3 = x+2', distractors: ['2x - 1/3 = x+2', '2x - 1^3 = x+2'] },
   { id: 'q4', correct: '1/(2x) + 1/2', distractors: ['1/2x + 1/2', '1/(2x + 1/2)'] },
-  { id: 'q5', correct: '3x/(x+1) <= 2', distractors: ['3x/x + 1 <= 2', '3/x + 1 <= 2'] },
+  { id: 'q5', correct: '3x/(x+1) <= 2', distractors: ['3x/x + 1 <= 2', '3x^(x+1) <= 2'] },
   { id: 'q6', correct: 'sqrt(x+1) - 3', distractors: ['sqrt(x) + 1 - 3', 'sqrt(x+1-3)'] },
 ]
 
