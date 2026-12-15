@@ -211,7 +211,8 @@ function Shell() {
             {en
               ? 'ClearEq — AccessED Hacks 2026. Rule-based, no account, no tracking. Practice content is synthetic.'
               : 'ClearEq — AccessED Hacks 2026. Berbasis aturan, tanpa akun, tanpa pelacakan. Konten latihan sintetis.'}{' '}
-            <a href="#/evidence">{en ? 'How we test' : 'Cara kami menguji'}</a>
+            <a href="#/evidence">{en ? 'How we test' : 'Cara kami menguji'}</a> ·{' '}
+            <a href="https://github.com/bagusardin25/cleareq">{en ? 'Source code' : 'Kode sumber'}</a>
           </p>
         </footer>
       </div>

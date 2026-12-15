@@ -805,6 +805,10 @@ input[aria-invalid='true'] {
   border-color: var(--bad);
   background: var(--bad-soft);
 }
+.feedback.hint {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
 .feedback.neutral {
   border-color: var(--line-strong);
   background: var(--warn-soft);
@@ -859,6 +863,13 @@ th {
   font-size: var(--step-2);
 }
 
+.who-types {
+  max-width: 46rem;
+  padding: var(--space-3) var(--space-4);
+  border-left: 6px solid var(--hl);
+  background: var(--surface);
+  border-radius: var(--radius);
+}
 .checklist {
   list-style: none;
   padding: 0;
@@ -935,6 +946,16 @@ th {
   border-radius: 999px;
   box-shadow: var(--shadow);
   font-weight: 700;
+}
+/* On phones the bottom of the screen is where you type: keep the bar at the top there. */
+@media (max-width: 47.99rem) {
+  .speaking-bar {
+    top: var(--space-2);
+    bottom: auto;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+  }
 }
 .speaking-dot {
   width: 12px;
@@ -1162,13 +1183,15 @@ textarea {
     overflow-x: auto;
     scrollbar-width: thin;
     margin: 0 calc(-1 * var(--space-4));
-    padding-inline: var(--space-4);
+    padding-inline: var(--space-2);
   }
   .mainnav li {
     flex: none;
   }
+  /* Compact pills so all four tabs fit a 375 px screen; narrower phones can still scroll the row. */
   .mainnav a {
-    padding: 0 var(--space-3);
+    padding: 0 0.55rem;
+    font-size: 0.9rem;
   }
   .topbar {
     gap: var(--space-2) var(--space-5);

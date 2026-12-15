@@ -55,6 +55,12 @@ export function Offline() {
             ? 'One small HTML file with the same reader, explorer and step checker. Send it by WhatsApp or email; it opens in any browser with no internet and no account.'
             : 'Satu file HTML kecil berisi pembaca, penjelajah, dan pemeriksa langkah yang sama. Kirim lewat WhatsApp atau email; terbuka di browser apa pun tanpa internet dan tanpa akun.'}
         </p>
+        <p className="who-types">
+          <strong>{en ? 'Who types the math?' : 'Siapa yang mengetik rumusnya?'}</strong>{' '}
+          {en
+            ? 'A teacher, parent or classmate types or pastes each equation once — like a calculator (x^2, (x+3)/(x-1)) or as LaTeX from an equation editor. From then on the student reads, explores and solves alone, with their own screen reader.'
+            : 'Guru, orang tua, atau teman mengetik atau menempel tiap persamaan sekali saja — seperti di kalkulator (x^2, (x+3)/(x-1)) atau sebagai LaTeX dari editor persamaan. Setelah itu siswa membaca, menjelajah, dan mengerjakan sendiri dengan screen reader-nya.'}
+        </p>
       </div>
 
       <section className="panel" aria-labelledby="ws-build">

@@ -6,7 +6,8 @@ import { TASKS } from '../data/content'
 import { useSettings } from '../settings'
 
 const AS_OF = '15 Dec 2026'
-const UNIT_TESTS = 197
+const UNIT_TESTS = 224
+const E2E_CHECKS = 22
 // Measured live from the same builder the Offline page uses (default worksheet, all six tasks).
 const OFFLINE_BYTES = buildOfflineHtml({ title: 'Algebra practice', lang: 'en', createdOn: '2026-12-15', tasks: TASKS }, runtimeJs).sizeBytes
 
@@ -75,11 +76,18 @@ export function Evidence() {
             whole flagship loop works and the page made 0 network requests after loading.
           </li>
           <li>
-            <IconCheck /> Automated accessibility &amp; keyboard E2E ({AS_OF}): 21 Playwright checks passing — 0 axe-core WCAG 2.2 A/AA violations across all 4 views (light, dark, 375 px mobile, Indonesian + screen-reader mode, and the standalone offline HTML file) plus keyboard-only flagship loop and focus preservation. Automated checks catch only part of real assistive-tech issues; NVDA/TalkBack and human tests remain tracked below.
+            <IconCheck /> Next-step hints: one strategy for the line you are on (clear the fraction, open brackets, collect x, move the number, divide) — never the answer; tested for linear equations and simplifying.
+          </li>
+          <li>
+            <IconCheck /> Every quiz item is fair: its three choices read exactly the same when structure is lost, and never the same in ClearEq (tested in both languages).
+          </li>
+          <li>
+            <IconCheck /> Automated accessibility &amp; keyboard E2E ({AS_OF}): {E2E_CHECKS} Playwright checks passing — 0 axe-core WCAG 2.2 A/AA violations across all 4 views (light, dark, 375 px mobile, Indonesian + screen-reader mode, and the standalone offline HTML file) plus keyboard-only flagship loop and focus preservation. Automated checks catch only part of real assistive-tech issues; NVDA/TalkBack and human tests remain tracked below.
           </li>
         </ul>
         <p className="note">
-          Run it yourself: <code>npm install &amp;&amp; npm run verify</code> (offline build, type-check, 197 unit tests, production build, and 21 Playwright + axe-core checks).
+          Run it yourself: <code>npm install &amp;&amp; npm run verify</code> (offline build, type-check, {UNIT_TESTS} unit tests, production build, and {E2E_CHECKS} Playwright + axe-core checks). Source code:{' '}
+          <a href="https://github.com/bagusardin25/cleareq">github.com/bagusardin25/cleareq</a>.
         </p>
       </section>
 
