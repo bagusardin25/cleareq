@@ -1,6 +1,8 @@
 {
   "name": "cleareq",
   "private": true,
+  "license": "MIT",
+  "author": "Bagus Ardin Prayoga",
   "version": "0.1.0",
   "type": "module",
   "description": "ClearEq \u2014 hear the structure of an algebra equation, move through it, and solve it step by step.",
