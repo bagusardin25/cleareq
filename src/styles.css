@@ -738,6 +738,12 @@ main {
 .line-note input {
   width: 100%;
 }
+/* Status above the Explore button, so the step itself keeps the room and is never cut off. */
+.line > .btn-row {
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-1);
+}
 .status {
   display: inline-flex;
   align-items: center;
