@@ -279,5 +279,11 @@ export function breadcrumb(root: MathNode, id: string, o: SpeechOptions): string
 
 export function describe(root: MathNode, id: string, o: SpeechOptions) {
   const n = getNode(root, id) ?? root
-  return { text: speak(n, o), overview: overview(n, o), breadcrumb: breadcrumb(root, id, o) }
+  // A term keeps the sign written in front of it: in "2x − 1", term 2 is "minus 1", not "1".
+  const path = pathNodes(root, id)
+  const parent = path.length > 1 ? path[path.length - 2] : undefined
+  const k = parent ? parent.children.indexOf(n) : -1
+  const sign = parent?.type === 'add' && k > 0 ? (parent.ops![k - 1] === '-' ? W[o.lang].minus : W[o.lang].plus) : ''
+  const text = sign ? `${sign} ${speak(n, o)}` : speak(n, o)
+  return { text, overview: overview(n, o), breadcrumb: breadcrumb(root, id, o) }
 }

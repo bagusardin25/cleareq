@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ClearEq — assistive technology spike (M0)</title>
+    <style>
+      :root { color-scheme: light; --fg: #111; --bg: #fff; --accent: #0b3d91; --hl: #ffe14d; }
+      body { font: 18px/1.5 system-ui, sans-serif; color: var(--fg); background: var(--bg); max-width: 52rem; margin: 0 auto; padding: 1rem; }
+      h1 { font-size: 1.5rem; }
+      h2 { font-size: 1.15rem; margin-top: 2rem; border-top: 2px solid #ccc; padding-top: 1rem; }
+      .math { font-size: 2rem; padding: .5rem 1rem; border: 2px solid #555; border-radius: .5rem; overflow-x: auto; }
+      .math [data-node-id].hl { background: var(--hl); outline: 3px solid #000; }
+      [role="tree"], [role="group"] { list-style: none; padding-left: 1.25rem; }
+      [role="treeitem"] { padding: .15rem .25rem; border-radius: .25rem; }
+      [role="treeitem"]:focus { outline: 3px solid var(--accent); background: #e8efff; }
+      .controls { display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0; }
+      button, select { font: inherit; padding: .6rem .9rem; min-height: 48px; border: 2px solid #333; border-radius: .4rem; background: #f4f4f4; color: #111; }
+      button:focus-visible, select:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+      .transcript { background: #111; color: #fff; padding: .75rem; border-radius: .4rem; min-height: 3rem; }
+      .note { color: #444; font-size: .95rem; }
+      label { margin-right: .5rem; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>ClearEq — assistive technology spike (M0)</h1>
+      <p class="note">
+        Internal test page. It checks three ways of presenting one equation with NVDA (Windows) and TalkBack (Android)
+        before the real interface is built. Record results in <code>evidence/at-matrix.md</code>.
+      </p>
+
+      <div class="controls">
+        <label for="eq">Equation</label>
+        <select id="eq"></select>
+        <label for="lang">Language</label>
+        <select id="lang">
+          <option value="en">English</option>
+          <option value="id">Bahasa Indonesia</option>
+        </select>
+        <label for="verb">Verbosity</label>
+        <select id="verb">
+          <option value="verbose">Verbose</option>
+          <option value="brief">Brief</option>
+        </select>
+        <label for="mode">Output</label>
+        <select id="mode">
+          <option value="screenreader">I use a screen reader (no self-voicing)</option>
+          <option value="self">Speak for me (self-voicing)</option>
+        </select>
+      </div>
+
+      <section aria-labelledby="a-title">
+        <h2 id="a-title">A. Native MathML</h2>
+        <p class="note">Does your screen reader read this equation by itself? (NVDA uses MathCAT.)</p>
+        <div id="mathml" class="math"></div>
+      </section>
+
+      <section aria-labelledby="b-title">
+        <h2 id="b-title">B. Structure tree (keyboard)</h2>
+        <p class="note">Tab into the tree. ↓ zoom in · ↑ zoom out · → next · ← previous · Home whole equation · Space repeat · O overview · V verbosity.</p>
+        <ul id="tree" role="tree" aria-label="Equation structure"></ul>
+        <p class="note">Transcript (visual only here: in the tree, your screen reader already announces the focused part):</p>
+        <div id="tx" class="transcript" aria-hidden="true"></div>
+      </section>
+
+      <section aria-labelledby="c-title">
+        <h2 id="c-title">C. On-screen buttons + live announcements (touch / TalkBack)</h2>
+        <div class="controls" role="group" aria-label="Move through the equation">
+          <button type="button" data-act="out">Out ↑</button>
+          <button type="button" data-act="in">In ↓</button>
+          <button type="button" data-act="prev">Previous ←</button>
+          <button type="button" data-act="next">Next →</button>
+          <button type="button" data-act="root">Whole equation</button>
+          <button type="button" data-act="repeat">Repeat</button>
+          <button type="button" data-act="overview">Overview</button>
+        </div>
+        <p class="note">Transcript (also announced to screen readers in “I use a screen reader” mode):</p>
+        <div id="live" class="transcript" aria-live="polite" aria-atomic="true"></div>
+      </section>
+    </main>
+    <script type="module" src="/src/spike/main.ts"></script>
+  </body>
+</html>

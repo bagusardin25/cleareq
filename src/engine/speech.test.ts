@@ -121,5 +121,11 @@ describe('overview and breadcrumb', () => {
     expect(breadcrumb(eq, 'r.0.0.1', en)).toBe('left side > numerator > term 2 of 2')
     expect(breadcrumb(eq, 'r.0.0.1', id)).toBe('ruas kiri > pembilang > suku 2 dari 2')
     expect(describeNode(eq, 'r.0.1', en)).toMatchObject({ text: 'x minus 1', breadcrumb: 'left side > denominator' })
+    // A term keeps its sign when you land on it.
+    const sum = parse('2x - 1').ast!
+    expect(describeNode(sum, 'r.1', en).text).toBe('minus 1')
+    expect(describeNode(sum, 'r.1', id).text).toBe('kurang 1')
+    expect(describeNode(sum, 'r.0', en).text).toBe('2 x')
+    expect(describeNode(parse('a + b').ast!, 'r.1', en).text).toBe('plus b')
   })
 })
