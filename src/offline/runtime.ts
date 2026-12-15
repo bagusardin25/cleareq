@@ -1,7 +1,7 @@
 // ClearEq offline runtime (PRD v2 M5): a dependency-free page embedded in one downloadable HTML file.
 // Same engine as the website; same output rules: "Speak for me" uses the device voice, "I use a screen reader"
 // stays silent and announces through one live region. No network requests.
-import { checkStep, describe, getNode, move, overview, parse, speak } from '../engine'
+import { checkStep, describe, getNode, move, nextHint, overview, parse, speak } from '../engine'
 import type { Lang, MathNode, MoveAction, StepCheck, Task, Verbosity } from '../engine'
 import { OFFLINE_CSS } from './style'
 
@@ -30,7 +30,7 @@ const T = {
     output: 'Output', self: 'Speak for me', sr: 'I use a screen reader', speech: 'Speech', detail: 'Detail', verbose: 'Verbose', brief: 'Brief',
     tasks: 'Tasks', task: 'Task', structure: 'Structure', lines: 'Your lines', start: 'Start', line: 'Line',
     out: 'Out', in: 'In', prev: 'Previous', next: 'Next', whole: 'Whole', repeat: 'Repeat', overview: 'Overview',
-    readBack: 'Read back', check: 'Check step', youWrote: 'You wrote', empty: 'Type the next line first.', move: 'Move through the equation',
+    readBack: 'Read back', hint: 'Hint', hintTitle: 'Hint for the next step', check: 'Check step', youWrote: 'You wrote', empty: 'Type the next line first.', move: 'Move through the equation',
     top: 'Top: the whole equation.', bottom: 'No smaller part here.', first: 'This is the first part.', last: 'This is the last part.',
     keys: 'In the structure: ↓ in · ↑ out · → next · ← previous · Home · Space repeat · O overview · Esc stop voice',
     help: 'Type like a calculator: x^2, (x+3)/(x-1), sqrt(x), 2.5', skip: 'Skip to the task', equation: 'Equation',
@@ -42,7 +42,7 @@ const T = {
     output: 'Keluaran', self: 'Bacakan untukku', sr: 'Saya pakai screen reader', speech: 'Bahasa ucapan', detail: 'Detail', verbose: 'Lengkap', brief: 'Ringkas',
     tasks: 'Soal', task: 'Soal', structure: 'Struktur', lines: 'Baris-barismu', start: 'Awal', line: 'Baris',
     out: 'Keluar', in: 'Masuk', prev: 'Sebelumnya', next: 'Berikutnya', whole: 'Seluruhnya', repeat: 'Ulangi', overview: 'Ringkasan',
-    readBack: 'Bacakan', check: 'Cek langkah', youWrote: 'Kamu menulis', empty: 'Ketik baris berikutnya dulu.', move: 'Jelajahi persamaan',
+    readBack: 'Bacakan', hint: 'Petunjuk', hintTitle: 'Petunjuk langkah berikutnya', check: 'Cek langkah', youWrote: 'Kamu menulis', empty: 'Ketik baris berikutnya dulu.', move: 'Jelajahi persamaan',
     top: 'Puncak: seluruh persamaan.', bottom: 'Tidak ada bagian yang lebih kecil.', first: 'Ini bagian pertama.', last: 'Ini bagian terakhir.',
     keys: 'Di dalam struktur: ↓ masuk · ↑ keluar · → berikutnya · ← sebelumnya · Home · Space ulangi · O ringkasan · Esc hentikan suara',
     help: 'Ketik seperti di kalkulator: x^2, (x+3)/(x-1), sqrt(x), 2,5', skip: 'Langsung ke soal', equation: 'Persamaan',
@@ -178,7 +178,7 @@ function render() {
         : `<form id="form" novalidate>
       <label for="next-line">${t().line} ${state.lines.length}</label>
       <div class="row-in"><input id="next-line" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="help echo">
-      <button type="button" id="readback">${t().readBack}</button><button type="submit" class="primary">${t().check}</button></div>
+      <button type="button" id="readback">${t().readBack}</button><button type="button" id="hint">${t().hint}</button><button type="submit" class="primary">${t().check}</button></div>
       <p class="note" id="help">${t().help}</p>
       <p class="note" id="echo"></p>
     </form>`
@@ -278,7 +278,7 @@ document.addEventListener('click', (e) => {
     }
     return
   }
-  const el = (e.target as HTMLElement).closest<HTMLElement>('[data-task],[data-act],#readback,#savework,[role="treeitem"]')
+  const el = (e.target as HTMLElement).closest<HTMLElement>('[data-task],[data-act],#readback,#hint,#savework,[role="treeitem"]')
   if (!el) return
   if (el.dataset.task) {
     selectTask(Number(el.dataset.task))
@@ -288,6 +288,13 @@ document.addEventListener('click', (e) => {
   }
   if (el.dataset.act) return act(el.dataset.act as MoveAction | 'repeat' | 'overview', false)
   if (el.id === 'savework') return saveWork()
+  if (el.id === 'hint') {
+    // One strategy for the next step, never the answer.
+    const h = nextHint(state.lines[state.lines.length - 1].raw, currentTask())
+    if (!h) return
+    $('#feedback').innerHTML = `<div class="fb hint"><strong>${t().hintTitle}:</strong> ${esc(h[state.lang])}</div>`
+    return say(`${t().hint}: ${h[state.lang]}`)
+  }
   if (el.id === 'readback') {
     const raw = $<HTMLInputElement>('#next-line').value
     const p = parse(raw)

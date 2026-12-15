@@ -37,6 +37,7 @@ button.primary{background:var(--accent);border-color:var(--accent);color:var(--o
 .lines .name{font-size:.9rem;font-weight:700;color:var(--ink2);min-width:4rem}.lines math{font-size:1.3em}.ok{color:var(--ok)}.bad{color:var(--bad)}
 form label{font-weight:700}.row-in{display:flex;flex-wrap:wrap;gap:.5rem;width:100%}
 .fb{margin-top:.75rem;padding:.75rem 1rem;border:2px solid var(--strong);border-radius:10px;background:var(--warnbg)}
+.fb.hint{border-color:var(--accent);background:var(--sunken);color:var(--ink)}
 .fb.ok{border-color:var(--ok);background:var(--okbg);color:var(--ink)}.fb.bad{border-color:var(--bad);background:var(--badbg);color:var(--ink)}
 footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--ink2);font-size:.9rem}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

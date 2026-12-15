@@ -51,6 +51,18 @@ test('flagship loop with the keyboard only: guess → explore → solve', async 
   await expect(page.locator('.feedback')).toBeFocused()
 })
 
+test('hint names one strategy for the next step, never the answer', async ({ page }) => {
+  await page.goto('/#/practice')
+  await page.getByRole('button', { name: 'Hint', exact: true }).click()
+  const box = page.locator('.feedback.hint')
+  await expect(box).toContainText('Clear the fraction first: multiply both sides by 3.')
+  await expect(box).not.toContainText('x = -7')
+  await page.locator('#next-line').fill('2x - 1 = 3x + 6')
+  await page.getByRole('button', { name: 'Check step' }).click()
+  await page.getByRole('button', { name: 'Hint', exact: true }).click()
+  await expect(box).toContainText('subtract 3x from both sides')
+})
+
 test('screen-reader mode: no synthetic voice, one live region; speak-for-me mode: voice, live region off', async ({ page }) => {
   await recordSpeech(page)
   await withSettings(page, { mode: 'screenreader' })
@@ -96,6 +108,9 @@ test('offline file: small, works with no network, keyboard-solvable, no axe viol
   await expect(offline.locator('#feedback')).toContainText('Solved')
   await expect(offline.locator('.fb')).toBeFocused()
   await expect(offline.locator('#savework')).toBeVisible()
+  await offline.locator('[data-task="1"]').click()
+  await offline.locator('#hint').click()
+  await expect(offline.locator('#feedback')).toContainText('Remove the brackets after the minus sign')
 
   await expectNoAxeViolations(offline, 'offline file')
   expect(requests).toEqual([])

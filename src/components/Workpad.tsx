@@ -1,9 +1,9 @@
 // Step-by-step workpad: every typed line is read back with its structure, then checked against the previous line.
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
-import { checkStep, parse, speak, type StepCheck, type Task } from '../engine'
+import { checkStep, nextHint, parse, speak, type Hint, type StepCheck, type Task } from '../engine'
 import { useSettings } from '../settings'
 import { MathView } from './MathView'
-import { IconAlert, IconCheck, IconDownload, IconPlay, IconX } from '../icons'
+import { IconAlert, IconBulb, IconCheck, IconDownload, IconPlay, IconX } from '../icons'
 
 interface Line {
   raw: string
@@ -24,12 +24,17 @@ export function Workpad({ task, onExplore, onNextTask }: Props) {
   const [lines, setLines] = useState<Line[]>([{ raw: task.startRaw, note: '', status: 'start' }])
   const [input, setInput] = useState('')
   const [result, setResult] = useState<StepCheck | null>(null)
+  // A hint names one strategy for the next step — never the answer. Counted for the learner's own record.
+  const [hint, setHint] = useState<Hint | null>(null)
+  const [hintsUsed, setHintsUsed] = useState(0)
   const inputRef = useRef<HTMLInputElement>(null)
   const feedbackRef = useRef<HTMLDivElement>(null)
   const justSolved = useRef(false)
 
   useEffect(() => {
     setLines([{ raw: task.startRaw, note: '', status: 'start' }])
+    setHint(null)
+    setHintsUsed(0)
     setInput('')
     setResult(null)
     justSolved.current = false
@@ -57,6 +62,7 @@ export function Workpad({ task, onExplore, onNextTask }: Props) {
     }
     const r = checkStep(last, input, task)
     setResult(r)
+    setHint(null)
     const echo = live?.ok ? `${en ? 'You wrote' : 'Kamu menulis'}: ${speak(live.ast!, opts)}. ` : ''
     say(echo + r.message[settings.lang])
     if (r.status === 'equivalent' || r.status === 'solved') {
@@ -65,6 +71,14 @@ export function Workpad({ task, onExplore, onNextTask }: Props) {
       setInput('')
     }
     if (r.status !== 'solved') inputRef.current?.focus()
+  }
+
+  function showHint() {
+    const h = nextHint(lines[lines.length - 1].raw, task)
+    if (!h) return
+    setHint(h)
+    setHintsUsed((n) => n + 1)
+    say(`${en ? 'Hint' : 'Petunjuk'}: ${h[settings.lang]}`)
   }
 
   function readBack() {
@@ -92,6 +106,7 @@ export function Workpad({ task, onExplore, onNextTask }: Props) {
         return [`${i === 0 ? (en ? 'Start' : 'Awal') : `${en ? 'Line' : 'Baris'} ${i}`}: ${l.raw}   [${tag}]`, `  ${spoken}`, ...(l.note ? [`  ${en ? 'Note' : 'Catatan'}: ${l.note}`] : [])]
       }),
       '',
+      `${en ? 'Hints used' : 'Petunjuk dipakai'}: ${hintsUsed}`,
       en ? 'Made with ClearEq. No account; this file stays on your device.' : 'Dibuat dengan ClearEq. Tanpa akun; file ini tetap di perangkatmu.',
     ].join('\n')
     const url = URL.createObjectURL(new Blob([body], { type: 'text/plain;charset=utf-8' }))
@@ -194,6 +209,9 @@ export function Workpad({ task, onExplore, onNextTask }: Props) {
             <button type="button" className="btn" onClick={readBack}>
               <IconPlay /> {en ? 'Read back' : 'Bacakan'}
             </button>
+            <button type="button" className="btn" onClick={showHint}>
+              <IconBulb /> {en ? 'Hint' : 'Petunjuk'}
+            </button>
             <button type="submit" className="btn btn-primary">
               <IconCheck /> {en ? 'Check step' : 'Cek langkah'}
             </button>
@@ -228,6 +246,15 @@ export function Workpad({ task, onExplore, onNextTask }: Props) {
         </div>
       )}
 
+      {hint && !solved && (
+        <div className="feedback hint">
+          <div className="feedback-title">
+            <IconBulb /> {en ? 'Hint for the next step' : 'Petunjuk langkah berikutnya'}
+          </div>
+          <div>{hint[settings.lang]}</div>
+        </div>
+      )}
+
       {result && tone && (
         <div ref={feedbackRef} tabIndex={-1} className={`feedback ${tone}`}>
           <div className="feedback-title">
@@ -254,6 +281,8 @@ export function Workpad({ task, onExplore, onNextTask }: Props) {
           className="btn btn-quiet"
           onClick={() => {
             setLines([{ raw: task.startRaw, note: '', status: 'start' }])
+            setHint(null)
+            setHintsUsed(0)
             setInput('')
             setResult(null)
             say(en ? 'Workpad cleared.' : 'Lembar kerja dikosongkan.')

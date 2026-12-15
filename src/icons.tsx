@@ -74,6 +74,11 @@ export const IconDownload = () => (
     <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
   </Svg>
 )
+export const IconBulb = () => (
+  <Svg>
+    <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" />
+  </Svg>
+)
 export const IconArrowNext = () => (
   <Svg>
     <path d="M5 12h14M13 6l6 6-6 6" />
