@@ -1,0 +1,19 @@
+# Dependencies and build output
+node_modules/
+dist/
+src/offline/dist/
+
+# Test artefacts
+test-results/
+playwright-report/
+*.log
+
+# Secrets and local platform links
+.env
+.env.*
+!.env.example
+.vercel
+
+# Local tooling and internal planning notes (kept on the team's machines only)
+.claude/
+docs/

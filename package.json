@@ -1,0 +1,38 @@
+{
+  "name": "cleareq",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "ClearEq \u2014 hear the structure of an algebra equation, move through it, and solve it step by step.",
+  "scripts": {
+    "dev": "vite",
+    "dev:lan": "vite --host",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "verify": "npm run build:offline && npm run typecheck && npm run test && vite build && playwright test",
+    "build:offline": "vite build --config vite.offline.config.ts --logLevel warn",
+    "predev": "npm run build:offline",
+    "prebuild": "npm run build:offline",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@fontsource/atkinson-hyperlegible-next": "^5.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "mathjs": "^15.3.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.3",
+    "vitest": "^5.1.2"
+  }
+}
