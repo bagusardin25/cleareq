@@ -5,7 +5,6 @@
 **Hear the structure of an algebra equation, explore it part by part, and check every step you write.**<br>
 For blind and low-vision students — with your own screen reader or ClearEq's voice, in English or Bahasa Indonesia.
 
-[![CI](https://github.com/bagusardin25/cleareq/actions/workflows/ci.yml/badge.svg)](https://github.com/bagusardin25/cleareq/actions/workflows/ci.yml)
 [![Live demo](https://img.shields.io/badge/live%20demo-cleareq.vercel.app-1e40af)](https://cleareq.vercel.app)
 ![WCAG 2.2 A/AA automated checks](https://img.shields.io/badge/axe--core%20WCAG%202.2%20A%2FAA-0%20violations-0f5c2e)
 ![No AI at runtime](https://img.shields.io/badge/runtime-rule--based%2C%20no%20AI-454a53)
@@ -22,6 +21,8 @@ For blind and low-vision students — with your own screen reader or ClearEq's v
 
 NVDA with MathCAT reads math very well — but only when the math is MathML, and only on Windows. Reading is also only half the job: students have to **write** algebra and know whether each step still holds.
 
+**Who types the math?** A teacher, parent or classmate types or pastes each equation once — like a calculator (`x^2`, `(x+3)/(x-1)`) or as LaTeX from an equation editor. From then on the student reads, explores and solves alone, with their own screen reader, online or from one offline file.
+
 ### Before and after
 
 | | What the student hears |
@@ -37,7 +38,8 @@ NVDA with MathCAT reads math very well — but only when the math is MathML, and
 | **Before / After** | A ten-second quiz: listen to a flat reading, guess among look-alikes, then compare with ClearEq's reading. |
 | **Practice** | A structure explorer (MathML with a moving highlight, transcript, keyboard tree and on-screen buttons) and a workpad that reads back every line, checks it against the previous one, and saves the work as text. |
 | **Two output modes** | *I use a screen reader*: ClearEq stays silent and announces through one live region. *Speak for me*: the device voice reads aloud, `Esc` stops it. |
-| **Offline worksheets** | A teacher picks tasks or types their own; ClearEq builds one HTML file (≈ 40 KB) with the same reader and checker, which runs with no internet. |
+| **Hints** | Stuck? *Hint* names one strategy for the line you are on — clear the fraction, open the brackets, collect the x terms, move the number, divide — never the answer. |
+| **Offline worksheets** | A teacher picks tasks or types their own; ClearEq builds one HTML file (≈ 46 KB) with the same reader, checker and hints, which runs with no internet. |
 | **Comfort** | English or Bahasa Indonesia speech (Indonesian terms follow MathCAT), verbose or brief, light or dark theme (text contrast ≥ 7:1), text size up to 150 %. |
 
 <p align="center">
@@ -52,7 +54,7 @@ No account, no personal data, nothing to install.
 1. Open **[cleareq.vercel.app](https://cleareq.vercel.app)** → answer the quiz, or press *Just show me the answer*.
 2. Pick an output mode at the top: *I use a screen reader* or *Speak for me*.
 3. **Practice** → explore with `↓` in · `↑` out · `→` next · `←` previous · `Home` · `Space` repeat · `O` overview · `V` verbose/brief, or the buttons.
-4. In the **Workpad**, type `2x - 1/3 = x + 2` and press **Check step**, then try `2x - 1 = 3x + 6` and `x = -7`.
+4. In the **Workpad**, type `2x - 1/3 = x + 2` and press **Check step**; press **Hint** if you are stuck; then try `2x - 1 = 3x + 6` and `x = -7`.
 5. **Offline** → download the worksheet, turn off your connection, open the file.
 6. **Evidence** → what is tested automatically, and what still needs real devices and people.
 
@@ -60,8 +62,8 @@ No account, no personal data, nothing to install.
 
 | Check | Status |
 |---|---|
-| 197 unit tests — look-alike equations never sound the same (13 sets, both languages, both verbosities) while they *do* collide when read flat; evaluator matched against mathjs; 2,000 random inputs never crash the parser | ✅ automated, in CI |
-| 21 Playwright checks — axe-core WCAG 2.2 A/AA on every view (light, dark, 375 px, Indonesian + screen-reader mode), keyboard-only flagship loop, no synthetic voice in screen-reader mode, offline file with zero network requests | ✅ automated, in CI; also run against the live site |
+| 224 unit tests — look-alike equations never sound the same (13 sets, both languages, both verbosities) while they *do* collide when read flat; every quiz item is fair; next-step hints never give the answer; evaluator matched against mathjs; 2,000 random inputs never crash the parser | ✅ automated (`npm run verify`) |
+| 22 Playwright checks — axe-core WCAG 2.2 A/AA on every view (light, dark, 375 px, Indonesian + screen-reader mode), keyboard-only flagship loop, hints, no synthetic voice in screen-reader mode, offline file with zero network requests | ✅ automated (`npm run verify`); also run against the live site |
 | NVDA (Windows) and TalkBack (Android) on real devices, feature by feature | ⏳ pending — [`evidence/at-matrix.md`](evidence/at-matrix.md) |
 | Real "before" transcript of a Word-made PDF | ⏳ pending — [`evidence/before/`](evidence/before/) |
 | Sessions with blind and low-vision students and a special-education math teacher | ⏳ recruiting — [`evidence/outreach.md`](evidence/outreach.md) |
