@@ -120,7 +120,7 @@ No account, no personal data, nothing to install.
 | Check | Status |
 |---|---|
 | **224 unit tests** — look-alike equations never sound the same (13 sets, both languages, both verbosities) while they *do* collide when read flat; every quiz item is fair; next-step hints never give the answer; evaluator matched against mathjs; 2,000 random inputs never crash the parser | ✅ automated (`npm run verify`) |
-| **22 Playwright checks** — axe-core WCAG 2.2 A/AA on every view (light, dark, 375 px, Indonesian + screen-reader mode), keyboard-only flagship loop, hints, no synthetic voice in screen-reader mode, offline file with zero network requests | ✅ automated (`npm run verify`); also run against the live site |
+| **22 Playwright checks** — axe-core WCAG 2.2 A/AA on every view (light, dark, 375 px, Indonesian + screen-reader mode), keyboard-only flagship loop, hints, no synthetic voice in screen-reader mode, offline file with zero network requests and its own axe-core scan | ✅ automated (`npm run verify`); also run against the live site |
 | NVDA (Windows) and TalkBack (Android) on real devices, feature by feature | ⏳ pending — [`evidence/at-matrix.md`](evidence/at-matrix.md) |
 | Real "before" transcript of a Word-made PDF | ⏳ pending — [`evidence/before/`](evidence/before/) |
 | Sessions with blind and low-vision students and a special-education math teacher | ⏳ recruiting — [`evidence/outreach.md`](evidence/outreach.md) |

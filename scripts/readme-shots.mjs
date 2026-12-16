@@ -32,6 +32,7 @@ async function save(target, name) {
   const page = 'page' in target ? target.page() : target
   await page.evaluate(() => window.speechSynthesis?.cancel())
   await page.locator('.speaking-bar').waitFor({ state: 'hidden', timeout: 3000 }).catch(() => {})
+  await page.waitForTimeout(400) // let the highlight's colour transition finish
   const out = join(dir, name)
   await target.screenshot({ path: out, type: 'jpeg', quality: 82 })
   console.log('wrote', out)
